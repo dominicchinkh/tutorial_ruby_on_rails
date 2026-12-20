@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <%# Set the browser tab title. Individual views can override it using 
+        content_for(:title, "Products"); otherwise it falls back to "Store" %>
+    <title><%= content_for(:title) || "Store" %></title>
+
+    <%# Configure responsive scaling on mobile screens %>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <%# Hint iOS/Android browsers that the site can run standalone (chrome-less) 
+        when added to the home screen %>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    
+    <%# Name used when installed/bookmarked on supported platforms %>
+    <meta name="application-name" content="Store">
+
+    <%= csrf_meta_tags %>
+
+    <%# Emits a <meta name="csp-nonce" ...> tag for Rails's Content Security Policy 
+        support %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+  </head>
+
+  <body>
+    <%= yield %>
+  </body>
+</html>
